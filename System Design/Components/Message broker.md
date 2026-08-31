@@ -12,14 +12,17 @@ Examples of suitable use cases for this messaging style include payroll and fina
 **Publish/subscribe messaging:** Often referred to as “pub/sub,” the producer of each message publishes it to a topic, and multiple message consumers subscribe to topics from which they want to receive messages. All messages published to a topic are distributed to all the applications subscribed to it. This is a broadcast-style distribution method, in which there is a one-to-many relationship between the message’s publisher and its consumers. 
 Example: an airline were to disseminate updates about the landing times or delay status of its flights, multiple parties could make use of the information: ground crews performing aircraft maintenance and refueling, baggage handlers, flight attendants and pilots preparing for the plane’s next trip, and the operators of visual displays notifying the public. A pub/sub messaging style would be appropriate for use in this scenario.
 
+### Additional properties
+
 **Priority queues:** Certain messages can have different priorities than others, a message with a higher priority will be handled sooner. 
 
-**Saga:** Sage patterns are implemented using message brokers. Service A messages service B and than Service B messages Service C. If something fails, lets say Service C fails, it will send a rollback message to Service B which will in turn, send rollback message to Service A.
+**Saga:** Sage patterns are implemented using message brokers. Sagas try to implement a safe way to change the state of the architecture.
+Service A messages service B and than Service B messages Service C. If something fails, lets say Service C fails, it will send a rollback message to Service B which will in turn, send a rollback message to Service A.
 
 **Dead letter queue:** If a queue continuously fails to process a message, it can be sent to a special queue called the Dead letter queue and wait there. Developers can later investigate the cause of the error.
-This way the message isn't being discarded and any issues can be resolved later.
+This way the message isn't being discarded and any outstanding issues can be resolved later.
 
-**Retry Pattern:** If a receiver of a message is temporarily unavailable to process the message, the broker my retry (with a back-off) to resend the message, and after several retries may give up and send the message to the Dead letter queue.  
+**Retry Pattern:** If a receiver of a message is temporarily unavailable to process the message, the broker may retry (with a back-off) to resend the message, and after several retries may give up and send the message to the Dead letter queue.  
 ### Role in Microservices
 
 Microservices must have a means of communicating with one another in order to operate in concert. Message brokers are one mechanism.

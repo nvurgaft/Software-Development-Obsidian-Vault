@@ -13,5 +13,6 @@ views:
         direction: ASC
     columnSize:
       file.name: 467
-      file.folder: 378
+      file.folder: 331
       file.ctime: 186
+      file.size: 81
