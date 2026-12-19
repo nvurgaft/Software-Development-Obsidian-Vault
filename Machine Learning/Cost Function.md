@@ -1,0 +1,1 @@
+A cost function is a mathematical formula used to calculate the total cost of production for a given quantity of output. It represents the relationship between the cost of production and the level of output, incorporating various factors such as fixed costs, variable costs, and total costs.
